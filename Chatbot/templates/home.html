@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+    <meta charset="UTF-8">
+    <title>Pagina Principală</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body class="home-body">
+    <div class="logout" action="{{ url_for('logout') }}" method="get">
+        <button type="submit">Logout</button>
+    </div>
+
+    <div class="container-home">
+        <h1 class="welcome-title">Bun venit, {{ username }}!</h1>
+
+        <div class="sold-box">
+            <h2>{{ sold }} {{ moneda }}</h2>
+            <p>Cont curent</p>
+        </div>
+
+        <div class="tranzactii">
+            <h3>Tranzacții recente</h3>
+            {% if tranzactii %}
+                {% for tr in tranzactii %}
+                    <div class="tranzactie">
+                        <div><strong>{{ tr.tip_tranzactie }}</strong> – {{ tr.suma }} RON</div>
+                        <small>{{ tr.data_tranzactie }}</small>
+                    </div>
+                {% endfor %}
+            {% else %}
+                <p>Nu există tranzacții.</p>
+            {% endif %}
+        </div>
+
+        <div class="chatbot-button">
+            <a href="{{ url_for('main') }}">
+                <img src="{{ url_for('static', filename='img/chatbot-button.png') }}" alt="Chatbot" class="chatbot-image">
+            </a>
+        </div>
+
+    </div>
+    
+</body>
+</html>

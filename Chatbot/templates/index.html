@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Asistent Bancar</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{url_for('static', filename='style.css')}}">
+    <script src="https://code.jquery.com/jquery-3.7.1.js"
+            integrity="sha256-eKhayi8LEQwp4NKxN+CfCh+3qOVUtJn3QNZ0TciWLP4=" crossorigin="anonymous"></script>
+</head>
+<body class="chatbot-body">
+<h1>Asistent Bancar</h1>
+<div style="text-align: right; padding: 10px 20px;">
+    <a class="button-link" href="{{ url_for('logout') }}">Logout</a>
+</div>
+<div id="chatbox"></div>
+<div id="userInput">
+    <input id="textInput" type="text" name="userMessage" placeholder="Scrie mesajul tău..."/>
+    <input id="buttonInput" type="submit" value="Trimite"/>
+</div>
+<script src="{{url_for('static', filename='script.js')}}" ></script>
+</body>
+</html>
